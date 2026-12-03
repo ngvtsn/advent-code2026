@@ -33,12 +33,12 @@
 
 (def freqs (frequencies prog))
 
-(defn solution [start map]
+(defn rearrange-prog [start map]
   (if (empty? map)
     []
     (let [rearrange (vec (repeat (get freqs start 0) start))
           next-map (dissoc map start)
           next-farthest (farthest-waypoint start next-map)]
-      (into rearrange (solution (:key next-farthest) next-map)))))
+      (into rearrange (rearrange-prog (:key next-farthest) next-map)))))
 
-(distance-traveled \r (solution \r waypoints))
+(distance-traveled \r (rearrange-prog \r waypoints))
